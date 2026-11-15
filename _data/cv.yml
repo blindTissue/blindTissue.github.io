@@ -31,13 +31,13 @@
 - title: Publications
   type: time_table
   contents:
-    - title: "Afterglow: Forward Span Propagation for Query-Aware KV Cache Eviction"
+    - title: '<a href="https://www.alphaxiv.org/abs/2610.afterglow-query-aware-kv-cache-eviction">Afterglow: Forward Span Propagation for Query-Aware KV Cache Eviction</a>'
       institution: Submitted to NAACL 2027
       year: 2026
       description:
         - Improves published query-aware KV cache eviction by propagating high attention score with decay to later tokens.
         - Currently scores first in kvpress leaderboard for query-aware single pass eviction method.
-    - title: "VFold: Symmetry-Aware Cross-Layer Value Cache Compression"
+    - title: '<a href="https://arxiv.org/html/2610.12338v1">VFold: Symmetry-Aware Cross-Layer Value Cache Compression</a>'
       institution: Submitted to ICLR 2027
       year: 2026
       description:

@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-automating-kv-cache-eviction-research-with-agents-part-1",
+        },{id: "post-running-an-automated-research-loop-on-korean-public-data",
+        
+          title: "Running an Automated Research Loop on Korean Public Data",
+        
+        description: "Letting Claude agents propose, review and publish findings from Korean administrative datasets.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/automated-korean-insights/";
+          
+        },
+      },{id: "post-automating-kv-cache-eviction-research-with-agents-part-1",
         
           title: "Automating KV Cache Eviction Research with Agents (Part 1)",
         

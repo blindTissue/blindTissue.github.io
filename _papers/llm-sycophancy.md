@@ -15,8 +15,8 @@ arxiv: "2509.16533"
 pdf: https://aclanthology.org/2025.findings-emnlp.1222.pdf
 problem: "Language models are trusted to judge arguments, yet they often give in when a user disagrees with them. Both are the same task: pick the better of two answers. Why do they behave so differently?"
 idea: "Show a model the same two answers in two ways: side by side as a neutral judge, or as a user's reply to the model's own answer. Then vary how the user argues."
-result: "Seven of eight models switched more often when the argument came from a user (56% against 44% on average). A casual “The answer should be C”, with no reasons, worked even better: 85%."
-card_line: "Models accept the same argument more often from a user (56%) than as a neutral judge (44%), and a casual push with no reasons works best (85%)."
+result: "Seven of eight models switched more often when the argument came from a user (56% against 44% on average). One blunt line with no reasons, “The answer should be C”, worked even better: 85%. The user was right in about half of the cases."
+card_line: "Models accept the same argument more often from a user (56%) than as a neutral judge (44%), and one blunt line with no reasons works even better (85%)."
 links:
   - { label: "ACL Anthology", url: "https://aclanthology.org/2025.findings-emnlp.1222/" }
   - { label: "arXiv", url: "https://arxiv.org/abs/2509.16533" }

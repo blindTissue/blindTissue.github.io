@@ -36,7 +36,7 @@ links:
 demo: sql
 demo_title: "Try it: the rule nobody mentioned"
 demo_text: "Question: “Are there any C9orf72 gene mutations that increase the risk of Parkinson's disease?” Add the rule a geneticist would use and see the answer change."
-demo_note: "The example question and rows are from Figure 1 of the paper, which shows three of the matching rows."
+demo_note: "The question and the rule are from Figure 1 of the paper. The rows are only an illustration."
 bars_title: "Share of queries that returned the right data"
 bars:
   - { label: "Experts", value: 90.0 }

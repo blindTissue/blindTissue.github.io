@@ -15,14 +15,15 @@ published: 2026/10
 pdf: https://openreview.net/pdf?id=eAMLpW74rV
 problem: "Many methods save memory by deleting parts of a model's cache. Later tokens have already seen the deleted ones, so does the model still know what they said?"
 idea: "Put a pair such as “doctor Alice” in the text, delete chosen tokens from the cache after reading, and ask about it. Compare facts (Alice's job) with feelings (was the concert good?)."
-result: "Facts live only where they were written. Even if Alice is mentioned again later, deleting the pair drops right answers from 82% to 1%. Feelings spread to later words: right answers only drop from 87% to 65%."
+result: "Facts live almost only where they were written. Even if Alice is mentioned again later, deleting the pair drops right answers from 82% to 1%. Feelings spread to later words: right answers drop from 87% to 65%, where guessing gives 50%."
 card_problem: "If part of a model's cache is deleted, does it still know what was there?"
 card_idea: "Delete chosen words after reading, then ask about them."
-card_result: "Facts vanish (82% right to 1%). Feelings mostly survive (87% to 65%) if the subject comes up again."
+card_result: "Facts vanish (82% right to 1%). Feelings partly survive (87% to 65%) if the subject comes up again."
 links:
   - { label: "OpenReview", url: "https://openreview.net/forum?id=eAMLpW74rV" }
   - { label: "Code", url: "https://github.com/blindTissue/recall_locality" }
 demo: eviction
+demo_name: eviction
 demo_title: "Try it: delete words from the model's memory"
 demo_text: "The model has read the whole text. Tap a word to delete it from the cache, then see how often the model still answers correctly."
 demo_note: "Real results: accuracy averaged over eight models from 0.6 to 8 billion parameters. Guessing would score 50% on the feeling question; models often decline to answer instead, which counts as wrong."

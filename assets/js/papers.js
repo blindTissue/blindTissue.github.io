@@ -119,7 +119,13 @@
         el("br", {}),
         lost
           ? el("b", {}, `${lost} of its ${answer.length} pieces were deleted, so the model has to guess them.`)
-          : el("b", {}, "The whole code is still there, using the same amount of memory.")
+          : el(
+              "b",
+              {},
+              s.on
+                ? "The whole code is still there, using the same amount of memory."
+                : "The whole code survives, but only because this many tokens are kept."
+            )
       );
     }
     root.append(
@@ -243,9 +249,9 @@
         el("b", {}, ys[s.i].toFixed(1)),
         s.i === 0
           ? ", with nothing subtracted. Move the slider to repair the model."
-          : change >= 0
+          : ys[s.i] <= ys[0]
             ? `, ${change}% lower than the damaged model.${ys[s.i] < prev ? " That is better than it was a round earlier." : ""}`
-            : `, ${-change}% higher than the damaged model. That is too much.`
+            : `, ${change < 0 ? -change + "%" : "slightly"} higher than the damaged model. That is too much.`
       );
     }
     root.append(
@@ -289,7 +295,7 @@
     draw();
   };
 
-  // -------------------------------------------- Eviction: Figures 2 to 5
+  // -------------------------------------------- Eviction: Figures 2 to 9
   demos.eviction = function (root) {
     const kinds = {
       fact: {
@@ -309,7 +315,7 @@
         later: "immaculate lanyard",
       },
     };
-    const single = { fact: { "": 90.3, a: 17.7, b: 0.1, ab: 0.1 }, feeling: { "": 93.6, a: 92.5, b: 41.3, ab: 28.2 } };
+    const single = { fact: { "": 86.0, a: 17.7, b: 1.3, ab: 0.1 }, feeling: { "": 93.7, a: 92.5, b: 31.2, ab: 29.3 } };
     const twice = { fact: { "": 81.7, p: 1.4, pc: 0.1 }, feeling: { "": 86.6, p: 64.7, pc: 28.0 } };
     const s = { kind: "fact", again: false, gone: new Set() };
     const strip = el("div", { class: "pd-tokens" });
@@ -481,7 +487,9 @@
         " (1 is perfect). ",
         s.on
           ? "Once turned to match, one copy can stand in for both, however the second layer was turned."
-          : "Averaging points that don't line up blurs both layers."
+          : s.deg < 15
+            ? "The layers already line up here. Turn layer 2 and it falls."
+            : "Averaging points that don't line up blurs both layers."
       );
     }
     root.append(
@@ -598,7 +606,7 @@
         slider(
           "Threshold",
           0.2,
-          1.4,
+          0.9,
           0.05,
           s.h,
           (v) => v.toFixed(2),
@@ -694,7 +702,7 @@
       out.replaceChildren(
         on
           ? el("b", {}, "None of these mutations counts as evidence of higher risk.")
-          : el("b", {}, "It looks as if there are several, but these p-values are no better than chance."),
+          : el("b", {}, "It looks as if there are several, but these p-values are far too weak to count as evidence."),
         on ? " Geneticists only trust p-values below 0.00000005, and the question never said so." : ""
       );
     }

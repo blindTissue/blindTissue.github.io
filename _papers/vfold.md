@@ -5,7 +5,7 @@ order: 4
 figure: vfold
 title: "VFold: Symmetry-Aware Cross-Layer Value Cache Compression"
 short_title: "VFold: two layers, one cache"
-description: "Neighboring layers of a language model store almost the same values in different coordinates. VFold lines them up so two layers share one cache. With a live demo."
+description: "Neighboring layers of a language model store related values in different coordinates. VFold lines them up so two layers share one cache. With a live demo."
 authors: [Neha Verma, Sungwon Kim, Kenton Murray, Kevin Duh]
 venue: "Preprint, October 2026"
 venue_short: "Preprint, 2026"
@@ -22,7 +22,7 @@ links:
 demo: vfold
 demo_title: "Try it: share one cache between two layers"
 demo_text: "Each dot is what one layer stores for one token. Lines join the same token in both layers. Turn alignment on, then change how differently the second layer is turned."
-demo_note: "A two-dimensional toy with made-up points, computed live. Real value vectors have over a hundred dimensions, and VFold also matches up attention heads. On real text, the paper's aligned average reaches a similarity of about 0.85 to both layers."
+demo_note: "A two-dimensional toy with made-up points and a simple least-squares fit, computed live. Real value vectors have over a hundred dimensions, and VFold also matches up attention heads. On real text, the paper's aligned average reaches a similarity of about 0.85 to both layers."
 bars_title: "Accuracy on RULER at 16,000 tokens, Llama 3.1 8B"
 bars:
   - { label: "Full cache", value: 92.5 }

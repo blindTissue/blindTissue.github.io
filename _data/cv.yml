@@ -52,7 +52,7 @@
       year: 2026
       description:
         - Experimented multi-model feedback loop and confirmed that model collapse appears in this scenario.
-        - Found that collapse is locally reversible via task vector negation.
+        - Found that collapse is partly reversible via task vector negation.
     - title: '<a href="/papers/what-survives-eviction/">What Survives Eviction? Information Recall Locality in Transformer KV Caches</a>'
       institution: Accepted to TMLR, 2026
       year: 2026

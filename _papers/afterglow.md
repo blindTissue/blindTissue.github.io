@@ -21,9 +21,10 @@ links:
   - { label: "Code in NVIDIA kvpress", url: "https://github.com/NVIDIA/kvpress/pull/310" }
   - { label: "alphaXiv", url: "https://www.alphaxiv.org/abs/2610.afterglow-query-aware-kv-cache-eviction" }
 demo: afterglow
+demo_name: Afterglow
 demo_title: "Try it: can the model still read the code?"
 demo_text: "The question is “What is the access code?” The bar under each token is its importance. Only the highest-scoring tokens are kept; the rest are crossed out."
-demo_note: "The scores here are made up to show the pattern the paper describes. The rule is the real one: each token takes the larger of its own score and the previous token's score times the decay."
+demo_note: "The scores here are made up to show the pattern the paper describes. The rule is the real one: each token takes the larger of its own score and the previous token's score times the decay. The method also skips the first four tokens, which the demo leaves out."
 bibtex: |
   @misc{kim2026afterglow,
     title  = {Afterglow: Forward Span Propagation for Query-Aware KV Cache Eviction},

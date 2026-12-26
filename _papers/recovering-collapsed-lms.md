@@ -7,23 +7,24 @@ featured: true
 figure: collapse
 title: "Recovering Collapsed Language Models in Weight Space Without External Data"
 short_title: "Recovering Collapsed Language Models, without outside data"
-description: "Language models trained on their own output degrade. Making a model slightly worse, then subtracting that change, undoes part of the damage without any outside data. EACL 2027."
+description: "Language models trained on their own output degrade. Training a model one more step in that direction, then subtracting the change, undoes part of the damage without any outside data. EACL 2027."
 authors: [Sungwon Kim, Daniel Khashabi]
 venue: "EACL 2027 (main conference)"
 venue_short: "EACL 2027"
 conference: "Conference of the European Chapter of the Association for Computational Linguistics (EACL)"
 published: 2027
 pdf: /assets/pdf/Recovering_Collapsed_Language_Models_in_Weight_Space_Without_External_Data.pdf
-problem: "Models trained on text written by models get steadily worse. This is called model collapse, it is usually described as irreversible, and the known fixes need human-written text."
-idea: "Each step of collapse changes the weights in a similar direction. So train the damaged model one step further on its own output, measure how the weights moved, and subtract that move."
-result: "The model got better at predicting human text at every checkpoint tested, across six models from 1 to 8 billion parameters. Starting from a single damaged checkpoint, perplexity fell 38% to 76%."
+problem: "Models trained on text written by models get steadily worse. This is called model collapse, it is usually described as irreversible, and the known fixes need human-written text or an outside check."
+idea: "Neighboring steps of collapse move the weights in a partly shared direction. So train the damaged model one step further on its own output, measure how the weights moved, and subtract that move."
+result: "Perplexity (lower is better) fell at every checkpoint tested, for six models from 1 to 8 billion parameters that trained on each other's text. Starting from a single damaged checkpoint and only its own text, it fell 38% to 76% at the best strength."
 card_problem: "Models trained on model-written text get steadily worse."
-card_idea: "Take one more step of damage, then subtract it from the weights."
-card_result: "Perplexity (lower is better) fell 38% to 76% in all six models tested."
+card_idea: "Steps of damage partly share a direction in the weights, so take one more step and subtract it."
+card_result: "From a single damaged checkpoint, perplexity (lower is better) fell 38% to 76% in six models."
 links:
   - { label: "PDF", url: "/assets/pdf/Recovering_Collapsed_Language_Models_in_Weight_Space_Without_External_Data.pdf" }
   - { label: "Code", url: "https://github.com/blindTissue/recovering_model_collapse" }
 demo: collapse
+demo_name: recovery
 demo_title: "Try it: undo the damage"
 demo_text: "Pick a model and how many rounds it has trained on model-written text. Then choose how much of the next round's damage to subtract."
 demo_note: "Real results from Table 6 of the paper. Perplexity measures how badly a model predicts human-written text, so lower is better."

@@ -27,3 +27,5 @@ latest_posts:
 Hello! I am Sungwon Kim, and I am currently a research assistant at Johns Hopkins University. My current research focuses on KV cache efficiency for large language models: eviction, compression, and sparse attention. I'm also open to exploring other directions.
 
 I have graduated with a BS in Computer Science and Applied Mathematics and Statistics from Johns Hopkins in 2024, and a Masters in Computer Science from Johns Hopkins in 2025.
+
+Feeling festive? [Visit my little Christmas village](https://sungwon-kim.com/christmas/) 🎄

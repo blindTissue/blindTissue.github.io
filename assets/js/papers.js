@@ -277,8 +277,8 @@
         a: "dingy",
         b: "bowl",
         rest: "In the scene there are",
-        q: "Is the bowl described positively or negatively?",
-        again: "The bowl is on the table.",
+        q: "What is the sentiment of the bowl?",
+        again: "The bowl was located on the table.",
         later: "immaculate lanyard",
       },
     };

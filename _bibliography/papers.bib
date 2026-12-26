@@ -1,9 +1,9 @@
 
 @misc{kim2026afterglow,
-  summary     = {Query-aware eviction often keeps only the first tokens of the answer. We carry their score forward to the next tokens with a decay, so more of the span is kept. Currently first among query-aware single-pass methods on the NVIDIA kvpress leaderboard.},
+  summary     = {Query-aware eviction scores tokens by the attention they get from the question. The first token of the answer usually scores high and the later ones lower, so the answer can get cut off. Afterglow carries the score forward to the next tokens with a decay, so more of the answer is kept. It needs no training, has been merged into NVIDIA kvpress, and is currently first among query-aware single-pass methods on its leaderboard.},
   paper_page  = {/papers/afterglow/},
   abbr        = {Preprint},
-  title       = {Afterglow: Forward Span Propagation for Query-Aware {KV} Cache Eviction},
+  title       = {Afterglow: Propagating Importance Forward to Retain Answer Spans in Query-Aware {KV} Cache Eviction},
   author      = {Sungwon Kim},
   year        = {2026},
   note        = {Under review},
@@ -12,7 +12,7 @@
 }
 
 @misc{verma2026vfold,
-  summary     = {We align the value caches of adjacent layers so that two layers can share one. This removes 25\% of the KV cache and keeps at least 98\% of full-cache performance on RULER and LongBench, without training.},
+  summary     = {Adjacent layers store similar values in different bases. We align them with a linear map that is folded into the weights, and then let two layers share one value cache. This removes 25\% of the KV cache and keeps at least 98\% of the full-cache score on RULER and LongBench for three models, without training.},
   paper_page    = {/papers/vfold/},
   abbr          = {Preprint},
   title         = {VFold: Symmetry-Aware Cross-Layer Value Cache Compression},
@@ -27,7 +27,7 @@
 }
 
 @misc{guan2026sparse,
-  summary     = {Sparse attention errors matter most at high-entropy steps, so we recompute the KV cache with full attention at those steps. On MATH-500 with Qwen3-8B, accuracy improves from 67.0\% to 83.9\% (dense: 86.3\%).},
+  summary     = {Sparse attention can make long reasoning less accurate and longer. We find that it hurts most at high-entropy steps, and that most of the loss there comes from errors that build up in the KV cache, so we recompute the recent cache with full attention at those steps. On MATH-500 with Qwen3-8B, accuracy goes from 67.0\% to 83.9\% (full attention: 86.3\%).},
   paper_page    = {/papers/sparse-repairer/},
   abbr          = {Preprint},
   title         = {Sparse Attention with Entropy-Triggered {KV} Refresh},
@@ -41,7 +41,7 @@
 }
 
 @inproceedings{kim2027recovering,
-  summary     = {Language models degrade when they are trained on their own output (model collapse). We train a collapsed model for one more generation and subtract that update as a task vector. This lowers perplexity by 38\% to 76\% from a single collapsed checkpoint, without external data.},
+  summary     = {Language models get worse when they are trained repeatedly on generated text (model collapse). We train the collapsed model for one more round and subtract that change in the weights as a task vector. This lowers perplexity at every checkpoint we tested, for six models from 1B to 8B. It also works from a single collapsed checkpoint without external data, where perplexity drops by 38\% to 76\% with the best scaling coefficient.},
   paper_page  = {/recovering-collapsed-lms/},
   abbr        = {EACL},
   title       = {Recovering Collapsed Language Models in Weight Space Without External Data},
@@ -54,7 +54,7 @@
 }
 
 @article{kim2026what,
-  summary     = {We evict chosen tokens from the KV cache and test what the model can still recall. When the entity is mentioned again later, factual recall still falls from 82\% to 1\%, while sentiment recall falls from 87\% to 65\%.},
+  summary     = {We evict chosen tokens from the KV cache and test whether the model can still recall what they said. Facts are lost: recall drops to near zero even if the same person or object is mentioned again later. Sentiment partly survives in that later mention, with 65\% accuracy compared to 28\% when the mention is evicted too. An evicted document can therefore still affect the answer.},
   paper_page  = {/papers/what-survives-eviction/},
   abbr        = {TMLR},
   title       = {What Survives Eviction? Information Recall Locality in Transformer {KV} Caches},
@@ -69,7 +69,7 @@
 }
 
 @inproceedings{koretsky2026biomedbench,
-  summary     = {We test LLMs on biomedical research questions as both free-text QA and text-to-SQL.},
+  summary     = {Combines CARDBiomedBench and BiomedSQL, which test LLMs on the same biomedical research questions as free-text QA and as text-to-SQL.},
   paper_page  = {/papers/biomedbench-suite/},
   abbr        = {ICML Workshop},
   title       = {BiomedBench Suite: Benchmarks for Evaluating {LLM} Performance on Biomedical Reasoning Tasks},
@@ -82,7 +82,7 @@
 }
 
 @article{bianchi2025cardbiomedbench,
-  summary     = {A biomedical QA benchmark that scores both correctness and abstention. The most accurate model was correct 51\% of the time.},
+  summary     = {Over 68,000 question and answer pairs on neurodegenerative diseases, built from questions written by domain experts. Models are scored on accuracy and on declining to answer when they do not know. The most accurate model was correct 51\% of the time, and the one with the best safety rate 24\%.},
   paper_page  = {/papers/cardbiomedbench/},
   abbr        = {Lancet Digital Health},
   title       = {CARDBiomedBench: A Benchmark for Evaluating Large Language Model Performance in Biomedical Research},
@@ -98,7 +98,7 @@
 }
 
 @inproceedings{koretsky2026biomedsql,
-  summary     = {A text-to-SQL benchmark of 68,000 questions that need biomedical domain knowledge. The best system reaches 62.6\% execution accuracy, and domain experts reach 90\%.},
+  summary     = {A text-to-SQL benchmark of 68,000 questions where the query depends on domain knowledge that the question leaves out, such as significance thresholds. Our multi-step agent reaches 62.6\% execution accuracy, and domain experts reach 90\%.},
   paper_page  = {/papers/biomedsql/},
   abbr         = {COLM},
   title        = {Biomed{SQL}: Text-to-{SQL} for Scientific Reasoning on Biomedical Knowledge Bases},
@@ -113,7 +113,7 @@
 }
 
 @inproceedings{kim2025challenging,
-  summary     = {LLMs accept a counterargument more often when it comes as a user rebuttal with full reasoning (56\%) than when they judge both answers side by side (44\%).},
+  summary     = {We show models the same conflicting answer in two ways: as a rebuttal from the user, or side by side with their own answer to judge. They switch more often for the user (56\% compared to 44\%). A casual ``The answer should be C'' with no reasoning gets the most switches, at 85\%.},
   paper_page  = {/papers/llm-sycophancy/},
   abbr         = {EMNLP},
   title        = {Challenging the Evaluator: LLM Sycophancy Under User Rebuttal},

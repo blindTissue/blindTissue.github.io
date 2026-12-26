@@ -31,7 +31,7 @@
 - title: Publications
   type: time_table
   contents:
-    - title: '<a href="/papers/afterglow/">Afterglow: Forward Span Propagation for Query-Aware KV Cache Eviction</a>'
+    - title: '<a href="/papers/afterglow/">Afterglow: Propagating Importance Forward to Retain Answer Spans in Query-Aware KV Cache Eviction</a>'
       institution: Submitted to NAACL 2027
       year: 2026
       description:

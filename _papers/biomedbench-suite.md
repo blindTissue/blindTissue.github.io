@@ -23,4 +23,8 @@ conference: "ICML 2026 AI for Science Workshop"
 published: 2026
 ---
 
-BiomedBench Suite combines [CARDBiomedBench]({{ '/papers/cardbiomedbench/' | relative_url }}) and [BiomedSQL]({{ '/papers/biomedsql/' | relative_url }}). LLMs are tested on biomedical research questions both as free-text QA and as text-to-SQL, and the results show similar weaknesses in the two. The best model answers 51% of the questions correctly in the QA setting. The best system reaches 62.6% execution accuracy in the SQL setting, where domain experts reach 90%.
+BiomedBench Suite brings together two benchmarks built on the same set of biomedical research questions, [CARDBiomedBench]({{ '/papers/cardbiomedbench/' | relative_url }}) and [BiomedSQL]({{ '/papers/biomedsql/' | relative_url }}). In the first, the model answers in free text from what it knows, and is scored on accuracy and on whether it declines to answer when it does not know. In the second, it has to write a SQL query against a biomedical database.
+
+The best model in the free-text setting answers 51% of the questions correctly. The one with the best safety rate declines to answer 75% of the questions it does not get right, and answers 24% correctly.
+
+In the text-to-SQL setting, the queries depend on conventions that the question does not state, such as significance thresholds and the trial phase of a drug. The best system, our BMSQL agent, reaches 62.6% execution accuracy, and domain experts reach 90%.

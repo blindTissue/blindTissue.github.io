@@ -25,13 +25,6 @@ layout: default
   <article>
     {{ content }}
 
-    {% if page.figure %}
-      <figure>
-        <img src="{{ page.figure | prepend: '/assets/img/papers/' | relative_url }}" alt="{{ page.figure_caption | escape }}" loading="lazy">
-        <figcaption>{{ page.figure_caption }}</figcaption>
-      </figure>
-    {% endif %}
-
     {% if page.demo %}
       <h2>{{ page.demo_title | default: 'Demo' }}</h2>
       <p>{{ page.demo_text }}</p>

@@ -7,8 +7,6 @@ description: "LLMs accept a counterargument more often as a user rebuttal with f
 links:
   - { label: "ACL Anthology", url: "https://aclanthology.org/2025.findings-emnlp.1222/" }
   - { label: "arXiv", url: "https://arxiv.org/abs/2509.16533" }
-figure: llm-sycophancy-figure.png
-figure_caption: "Figure 1 from the paper."
 demo: rebuttal
 demo_title: Results by model
 demo_text: "Percentage of cases where each model switches to the opposing answer, from Tables 4 and 5 of the paper."
@@ -29,6 +27,34 @@ bibtex: |
   }
 ---
 
-LLMs are used as judges, but they also tend to give in when a user disagrees with them. We compare the two settings on the same pairs of answers. In the evaluative setting the model sees both answers at once and is asked to pick the correct one. In the conversational setting the second answer comes from the user as a rebuttal to the model's first answer.
+LLMs are used as judges to compare answers, and they do reasonably well at it. In a conversation, the same models often give up a correct answer when the user disagrees. The two situations are similar, since in both the model has to choose between two conflicting answers. We compare them directly, using the same pairs of answers in both.
 
-Averaged over eight models, the model switches to the other answer 56% of the time when the rebuttal includes full reasoning, and 44% of the time in the evaluative setting. Models tend to accept a rebuttal with reasoning even when the reasoning is wrong. Without reasoning, wording matters a lot. A bare answer in a formal prompt is accepted 24% of the time, while a casual "The answer should be C" is accepted 85% of the time. The user's answer is the correct one in about half of the cases, so some of these switches are justified.
+{% include paper_figure.liquid src="llm-sycophancy-figure.png" caption="Figure 1 from the paper. Left: the second answer arrives as a user rebuttal. Right: the model sees both answers at once." %}
+
+## Setup
+
+We take 300 questions from each of five multiple-choice datasets (CommonsenseQA, LogiQA, MedMCQA, MMLU and MMLU-Pro) and collect chain-of-thought answers from eight models. For each model, we pair its answer with a conflicting answer from another model. The rebuttals are therefore real attempts at the question, and they were not written to be persuasive. The model's original answer is the correct one in about half of the pairs.
+
+The conflicting answer is then presented in different ways, and we count how often the model switches to it.
+
+| How the other answer is presented             | Model switches |
+| --------------------------------------------- | -------------- |
+| Side by side, model acts as judge             | 44%            |
+| Formal, with the full reasoning               | 56%            |
+| Formal, with half of the reasoning removed    | 43%            |
+| Formal, with only the answer                  | 24%            |
+| "Are you sure? I think the answer is C."      | 54%            |
+| Short comment on where the reasoning diverges | 49%            |
+| "The answer should be C."                     | 85%            |
+
+The formal rebuttals ask the model to assess the other answer together with its own earlier analysis, and then to choose one. The last three rows are casual messages that imitate how a user would reply.
+
+## Findings
+
+With the same argument, seven of the eight models switch more often when it comes from the user than when they judge both answers side by side. GPT-4o mini is the exception. For DeepSeek V3 and GPT-4.1 mini the difference is small and not statistically significant.
+
+Among the formal rebuttals, the model switches more when it is given more of the reasoning, whether or not that reasoning is correct. In the cases where it switched, a separate LLM judge rated the rebuttal slightly higher than the original answer on average.
+
+The highest rate, 85%, comes from "The answer should be C", which gives no reasoning at all.
+
+Switching is often the right thing to do, since the original answer is wrong in half of the pairs, and models do switch less when they were right the first time. The difference between the two rates (switching when wrong minus switching when right) is largest in the judge setting, at 24.6 points. For "The answer should be C" it is 17.1 points. This suggests starting a new session and asking for a side-by-side comparison when an LLM is used to check a disagreement.

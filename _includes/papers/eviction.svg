@@ -1,6 +1,0 @@
-<svg class="paper-fig" viewBox="0 0 320 130" role="img" aria-label="After its cache entries are deleted, a fact is recalled 1 percent of the time and a feeling 65 percent of the time, if the subject is mentioned again later.">
-  <rect x="20" y="20" width="115" height="20" rx="3" class="m"/><rect x="20" y="46" width="2.2" height="20" class="a"/>
-  <rect x="172" y="20" width="122" height="20" rx="3" class="m"/><rect x="172" y="46" width="91" height="20" rx="3" class="b"/>
-  <text x="20" y="90">a fact: 82% to 1%</text><text x="172" y="90">a feeling: 87% to 65%</text>
-  <text x="20" y="116">recalled before and after deleting it from the cache</text>
-</svg>

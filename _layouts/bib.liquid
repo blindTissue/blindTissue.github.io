@@ -49,7 +49,11 @@
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
     <!-- Title -->
     <div class="title">
-      {%- if entry.paper_page -%}<a href="{{ entry.paper_page | relative_url }}">{{ entry.title }}</a>{%- else -%}{{ entry.title }}{%- endif -%}
+      {%- if entry.paper_page -%}
+        <a href="{{ entry.paper_page | relative_url }}">{{ entry.title }}</a>
+      {%- else -%}
+        {{ entry.title }}
+      {%- endif -%}
     </div>
     <!-- Author -->
     <div class="author">
@@ -104,6 +108,17 @@
         {%- endif -%}
       {% endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
+      {%- comment -%} Keep the site owner visible when the list is cut before their name {%- endcomment -%}
+      {%- assign hidden_self = null -%}
+      {%- for author in entry.author_array offset: author_array_limit -%}
+        {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+          {%- assign hidden_self = author.first | append: ' ' | append: author.last -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if hidden_self and more_authors > 1 -%}
+        , &hellip;, <em>{{ hidden_self }}</em>
+        {%- assign more_authors = more_authors | minus: 1 -%}
+      {%- endif -%}
 
       {%- assign more_authors_hide = more_authors | append: ' more author' -%}
       {% if more_authors > 0 %}
@@ -112,7 +127,9 @@
         {%- endif -%}
         {% assign more_authors_show = '' %}
         {%- for author in entry.author_array offset: author_array_limit -%}
-          {% assign more_authors_show = more_authors_show | append: author.first | append: ' ' | append: author.last %}
+          {%- assign more_name = author.first | append: ' ' | append: author.last -%}
+          {%- if more_name == hidden_self -%}{%- continue -%}{%- endif -%}
+          {% assign more_authors_show = more_authors_show | append: more_name %}
           {% unless forloop.last %}
             {% assign more_authors_show = more_authors_show | append: ', ' %}
           {% endunless %}
@@ -165,12 +182,12 @@
     {% if entry.month %}
       {% capture entrymonth %}{{ " " }}{{ entry.month | capitalize }}{% endcapture %}
     {% else %}
-      {% assign entrymonth = "" %}
+      {% assign entrymonth = '' %}
     {% endif %}
     {% if entry.year %}
       {% capture entryyear %}{{ " " }}{{ entry.year }}{% endcapture %}
     {% else %}
-      {% assign entryyear = "" %}
+      {% assign entryyear = '' %}
     {% endif %}
     {% if entry.location %}
       {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
@@ -190,6 +207,9 @@
     <div class="periodical">
       {{ entry.note | strip }}
     </div>
+    {% if entry.summary %}
+      <div class="summary">{{ entry.summary }}</div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
@@ -364,7 +384,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

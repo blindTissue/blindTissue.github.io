@@ -40,21 +40,16 @@
     return el("label", { for: id }, el("span", {}, label), input, out);
   }
   function choice(label, options, value, onchange) {
-    const buttons = options.map(([v, text]) =>
-      el(
-        "button",
-        {
-          type: "button",
-          "aria-pressed": String(v === value),
-          onclick: (ev) => {
-            buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === ev.currentTarget)));
-            onchange(v);
-          },
-        },
-        text
-      )
+    const name = "pd-" + ++uid;
+    return el(
+      "fieldset",
+      { "aria-label": label },
+      options.map(([v, text]) => {
+        const input = el("input", { type: "radio", name, onchange: () => onchange(v) });
+        input.checked = v === value;
+        return el("label", {}, input, text);
+      })
     );
-    return el("div", { class: "pd-seg", role: "group", "aria-label": label }, buttons);
   }
   function select(label, options, value, onchange) {
     const id = "pd-" + ++uid;
@@ -64,14 +59,6 @@
       options.map(([v, t]) => el("option", v === value ? { value: v, selected: "" } : { value: v }, t))
     );
     return el("label", { for: id }, el("span", {}, label), s);
-  }
-  function random(seed) {
-    return function () {
-      seed = (seed + 0x6d2b79f5) | 0;
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
   }
   const line = (pts) => "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L");
 
@@ -105,7 +92,7 @@
           const inAnswer = i >= before.length && i < before.length + answer.length;
           return el(
             "span",
-            { class: (kept.has(i) ? "" : "gone ") + (inAnswer ? "ans" : ""), title: "importance " + score[i].toFixed(2) },
+            { class: (kept.has(i) ? "" : "gone ") + (inAnswer ? "ans" : ""), title: "score " + score[i].toFixed(2) },
             t,
             el("i", { style: `width:${Math.round(score[i] * 100)}%` })
           );
@@ -113,20 +100,7 @@
       );
       const read = answer.map((t, i) => (kept.has(before.length + i) ? t : "?".repeat(t.length)));
       const lost = answer.filter((t, i) => !kept.has(before.length + i)).length;
-      out.replaceChildren(
-        "What is left of the code: ",
-        el("code", {}, read.join("")),
-        el("br", {}),
-        lost
-          ? el("b", {}, `${lost} of its ${answer.length} pieces were deleted, so the model has to guess them.`)
-          : el(
-              "b",
-              {},
-              s.on
-                ? "The whole code is still there, using the same amount of memory."
-                : "The whole code survives, but only because this many tokens are kept."
-            )
-      );
+      out.replaceChildren("Remaining answer: ", el("code", {}, read.join("")), lost ? ` (${lost} of ${answer.length} tokens evicted)` : "");
     }
     root.append(
       el(
@@ -135,8 +109,8 @@
         choice(
           "Method",
           [
-            [false, "Usual scoring"],
-            [true, "With Afterglow"],
+            [false, "attention scores"],
+            [true, "with Afterglow"],
           ],
           false,
           (v) => {
@@ -145,7 +119,7 @@
           }
         ),
         slider(
-          "Tokens kept",
+          "tokens kept",
           4,
           24,
           1,
@@ -157,7 +131,7 @@
           }
         ),
         slider(
-          "Decay",
+          "decay",
           0.5,
           0.99,
           0.01,
@@ -232,34 +206,27 @@
       const c = chart(W, H, `Perplexity of ${s.model} after round ${s.round} at each strength`);
       c.append(
         svg("path", { class: "lm", d: `M48 ${y(prev)}H${W - 22}` }),
-        svg("text", { x: W - 22, y: y(prev) - 6, "text-anchor": "end" }, "one round earlier"),
+        svg("text", { x: W - 22, y: y(prev) - 6, "text-anchor": "end" }, "one generation earlier"),
         svg("path", { class: "la", d: line(ys.map((v, i) => [x(alphas[i]), y(v)])) }),
         svg("circle", { class: "b", cx: x(alphas[s.i]), cy: y(ys[s.i]), r: 7 }),
         svg("path", { class: "lm", d: `M48 ${y(0)}H${W - 22}` }),
-        svg("text", { x: 48, y: H - 12 }, "subtract nothing"),
-        svg("text", { x: W - 22, y: H - 12, "text-anchor": "end" }, "5 times the step"),
+        svg("text", { x: 48, y: H - 12 }, "α = 0"),
+        svg("text", { x: W - 22, y: H - 12, "text-anchor": "end" }, "α = 5"),
         svg("text", { x: 4, y: 14 }, "perplexity"),
         svg("text", { x: 42, y: y(0) + 4, "text-anchor": "end" }, "0"),
         svg("text", { x: 42, y: y(ys[0]) + 4, "text-anchor": "end" }, String(Math.round(ys[0])))
       );
       holder.replaceChildren(c);
       const change = Math.round((1 - ys[s.i] / ys[0]) * 100);
-      out.replaceChildren(
-        "Perplexity: ",
-        el("b", {}, ys[s.i].toFixed(1)),
-        s.i === 0
-          ? ", with nothing subtracted. Move the slider to repair the model."
-          : ys[s.i] <= ys[0]
-            ? `, ${change}% lower than the damaged model.${ys[s.i] < prev ? " That is better than it was a round earlier." : ""}`
-            : `, ${change < 0 ? -change + "%" : "slightly"} higher than the damaged model. That is too much.`
-      );
+      out.textContent =
+        `perplexity ${ys[s.i].toFixed(1)}` + (s.i && change ? ` (${Math.abs(change)}% ${change > 0 ? "lower" : "higher"} than α = 0)` : "");
     }
     root.append(
       el(
         "div",
         { class: "pd-controls" },
         select(
-          "Model",
+          "model",
           Object.keys(data).map((k) => [k, k]),
           s.model,
           (v) => {
@@ -268,7 +235,7 @@
           }
         ),
         select(
-          "Rounds of damage",
+          "generation",
           ["2", "4", "6", "8"].map((k) => [k, k]),
           s.round,
           (v) => {
@@ -277,12 +244,12 @@
           }
         ),
         slider(
-          "Subtract",
+          "α",
           0,
           alphas.length - 1,
           1,
           0,
-          (v) => alphas[v] + "×",
+          (v) => String(alphas[v]),
           (v) => {
             s.i = v;
             draw();
@@ -310,7 +277,7 @@
         a: "dingy",
         b: "bowl",
         rest: "In the scene there are",
-        q: "Is the bowl described well or badly?",
+        q: "Is the bowl described positively or negatively?",
         again: "The bowl is on the table.",
         later: "immaculate lanyard",
       },
@@ -320,7 +287,7 @@
     const s = { kind: "fact", again: false, gone: new Set() };
     const strip = el("div", { class: "pd-tokens" });
     const out = el("p", { class: "pd-out", "aria-live": "polite" });
-    const bar = el("div", { class: "paper-bars" });
+    const bar = el("div", { class: "pd-bars" });
     function toggle(k) {
       if (s.gone.has(k)) s.gone.delete(k);
       else s.gone.add(k);
@@ -349,21 +316,13 @@
       bar.replaceChildren(
         el(
           "div",
-          { class: "main" },
-          el("span", {}, "Right answers"),
+          {},
+          el("span", {}, "accuracy"),
           el("span", { class: "track" }, el("i", { style: `width:${v}%` })),
           el("span", { class: "num" }, v + "%")
         )
       );
-      let why = "Nothing deleted yet.";
-      if (key === "a")
-        why = s.kind === "fact" ? "“Alice” came later and picked up a trace of “doctor”." : "“bowl” came later and had already absorbed the feeling.";
-      if (key === "b") why = "The word that is left came first, so it never saw what followed.";
-      if (key === "ab") why = "With both words gone, it is as if the model never read them.";
-      if (key === "p")
-        why = s.kind === "fact" ? "Mentioning Alice again does not bring her job back." : "The later mention still carries the feeling.";
-      if (key === "pc") why = "With the later mention gone too, nothing is left to help.";
-      out.replaceChildren("Question: ", el("b", {}, t.q), el("br", {}), why);
+      out.textContent = `Query: ${t.q}`;
     }
     const reset = () => {
       s.gone.clear();
@@ -374,10 +333,10 @@
         "div",
         { class: "pd-controls" },
         choice(
-          "Kind of information",
+          "Association",
           [
-            ["fact", "A fact"],
-            ["feeling", "A feeling"],
+            ["fact", "factual"],
+            ["feeling", "sentiment"],
           ],
           "fact",
           (v) => {
@@ -388,8 +347,8 @@
         choice(
           "Later mention",
           [
-            [false, "Mentioned once"],
-            [true, "Mentioned again later"],
+            [false, "mentioned once"],
+            [true, "mentioned again later"],
           ],
           false,
           (v) => {
@@ -405,223 +364,6 @@
     draw();
   };
 
-  // ------------------------------------------------------------------- VFold
-  demos.vfold = function (root) {
-    const rnd = random(7);
-    const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.28318 * rnd());
-    const A = Array.from({ length: 36 }, () => [gauss() * 1.15, gauss() * 0.5]);
-    const noise = A.map(() => [gauss() * 0.16, gauss() * 0.16]);
-    const s = { on: false, deg: 110 };
-    const holder = el("div", {});
-    const out = el("p", { class: "pd-out", "aria-live": "polite" });
-    const mul = (p, m) => [p[0] * m[0] + p[1] * m[2], p[0] * m[1] + p[1] * m[3]];
-    const inv = (m) => {
-      const d = m[0] * m[3] - m[1] * m[2];
-      return [m[3] / d, -m[1] / d, -m[2] / d, m[0] / d];
-    };
-    const cos = (p, q) => (p[0] * q[0] + p[1] * q[1]) / (Math.hypot(...p) * Math.hypot(...q) || 1);
-    // Least-squares map that sends the points of B onto those of A.
-    function fit(B) {
-      let a = 0;
-      let b = 0;
-      let d = 0;
-      const x = [0, 0, 0, 0];
-      B.forEach((p, i) => {
-        a += p[0] * p[0];
-        b += p[0] * p[1];
-        d += p[1] * p[1];
-        x[0] += p[0] * A[i][0];
-        x[1] += p[0] * A[i][1];
-        x[2] += p[1] * A[i][0];
-        x[3] += p[1] * A[i][1];
-      });
-      const g = inv([a, b, b, d]);
-      return [g[0] * x[0] + g[1] * x[2], g[0] * x[1] + g[1] * x[3], g[2] * x[0] + g[3] * x[2], g[2] * x[1] + g[3] * x[3]];
-    }
-    function draw() {
-      const r = (s.deg * Math.PI) / 180;
-      const B = A.map((p, i) => {
-        const q = mul(p, [Math.cos(r), Math.sin(r), -Math.sin(r), Math.cos(r)]);
-        return [q[0] + noise[i][0], q[1] + noise[i][1]];
-      });
-      const T = s.on ? fit(B) : [1, 0, 0, 1];
-      const Tb = inv(T);
-      const F = B.map((p) => mul(p, T));
-      let sim = 0;
-      A.forEach((p, i) => {
-        const m = [(p[0] + F[i][0]) / 2, (p[1] + F[i][1]) / 2];
-        sim += (cos(m, p) + cos(mul(m, Tb), B[i])) / 2 / A.length;
-      });
-      const W = 640;
-      const H = 260;
-      const X = (p) => W / 2 + p[0] * 72;
-      const Y = (p) => H / 2 - p[1] * 48;
-      const c = chart(W, H, "Values stored by two layers for the same tokens");
-      A.forEach((p, i) =>
-        c.append(
-          svg("path", {
-            class: "lm",
-            d: line([
-              [X(p), Y(p)],
-              [X(F[i]), Y(F[i])],
-            ]),
-          })
-        )
-      );
-      A.forEach((p, i) =>
-        c.append(
-          svg("circle", { class: "a", cx: X(p), cy: Y(p), r: 5 }),
-          svg("rect", { class: "b", x: X(F[i]) - 4, y: Y(F[i]) - 4, width: 8, height: 8 })
-        )
-      );
-      c.append(
-        svg("circle", { class: "a", cx: 14, cy: 14, r: 5 }),
-        svg("text", { x: 26, y: 19 }, "layer 1"),
-        svg("rect", { class: "b", x: 10, y: 30, width: 8, height: 8 }),
-        svg("text", { x: 26, y: 39 }, "layer 2")
-      );
-      holder.replaceChildren(c);
-      out.replaceChildren(
-        "The shared average matches the two originals with similarity ",
-        el("b", {}, sim.toFixed(2)),
-        " (1 is perfect). ",
-        s.on
-          ? "Once turned to match, one copy can stand in for both, however the second layer was turned."
-          : s.deg < 15
-            ? "The layers already line up here. Turn layer 2 and it falls."
-            : "Averaging points that don't line up blurs both layers."
-      );
-    }
-    root.append(
-      el(
-        "div",
-        { class: "pd-controls" },
-        choice(
-          "Alignment",
-          [
-            [false, "Just average"],
-            [true, "Align, then average"],
-          ],
-          false,
-          (v) => {
-            s.on = v;
-            draw();
-          }
-        ),
-        slider(
-          "Layer 2 is turned by",
-          0,
-          180,
-          5,
-          s.deg,
-          (v) => v + "°",
-          (v) => {
-            s.deg = v;
-            draw();
-          }
-        )
-      ),
-      holder,
-      out
-    );
-    draw();
-  };
-
-  // ---------------------------------------------------------- SparseRepairer
-  demos.repair = function (root) {
-    const rnd = random(21);
-    const N = 160;
-    const GAP = 8;
-    const H = Array.from({ length: N }, () => 0.04 + 0.16 * rnd() * rnd());
-    [17, 41, 48, 73, 96, 101, 128, 149].forEach((t) => {
-      H[t] = 0.75 + 0.95 * rnd();
-      if (t + 1 < N) H[t + 1] = 0.3 + 0.2 * rnd();
-    });
-    const s = { on: true, h: 0.5 };
-    const holder = el("div", {});
-    const out = el("p", { class: "pd-out", "aria-live": "polite" });
-    function draw() {
-      const byEntropy = [];
-      let last = -1;
-      H.forEach((v, t) => {
-        if (v >= s.h && t - last >= GAP) {
-          byEntropy.push(t);
-          last = t;
-        }
-      });
-      const n = byEntropy.length;
-      const marks = s.on ? byEntropy : Array.from({ length: n }, (_, i) => Math.round(((i + 1) * N) / (n + 1)));
-      const set = new Set(marks);
-      let stale = 0;
-      let sum = 0;
-      let count = 0;
-      const drift = H.map((v, t) => {
-        stale = set.has(t) ? 0 : stale + 1;
-        if (v >= 0.5) {
-          sum += stale;
-          count++;
-        }
-        return stale;
-      });
-      const W = 640;
-      const HH = 240;
-      const x = (t) => 10 + (t / (N - 1)) * (W - 20);
-      const y = (v) => 150 - (v / 1.8) * 130;
-      const c = chart(W, HH, "Uncertainty at each step, with the refreshes marked, and the number of out-of-date tokens below");
-      c.append(
-        svg("path", { class: "la", d: line(H.map((v, t) => [x(t), y(v)])) }),
-        svg("path", { class: "lb", d: line(drift.map((v, t) => [x(t), 222 - Math.min(v, 60) * 0.85])) }),
-        svg("text", { x: 10, y: 14 }, "how unsure the model is"),
-        svg("text", { x: 10, y: 238 }, "cache entries that are out of date")
-      );
-      if (s.on)
-        c.append(
-          svg("path", { class: "lm", d: `M10 ${y(s.h)}H${W - 10}` }),
-          svg("text", { x: W - 10, y: y(s.h) - 5, "text-anchor": "end" }, "threshold")
-        );
-      marks.forEach((t) => c.append(svg("circle", { class: "b", cx: x(t), cy: y(H[t]), r: 5.5 })));
-      holder.replaceChildren(c);
-      out.replaceChildren(
-        `${n} refresh${n === 1 ? "" : "es"}. At the unsure steps, on average `,
-        el("b", {}, `${Math.round(sum / count)} cache entries are out of date.`),
-        s.on ? " The cache is fresh when it matters most." : " Many refreshes land where nothing was at stake."
-      );
-    }
-    root.append(
-      el(
-        "div",
-        { class: "pd-controls" },
-        choice(
-          "When to refresh",
-          [
-            [true, "When unsure"],
-            [false, "Fixed schedule"],
-          ],
-          true,
-          (v) => {
-            s.on = v;
-            draw();
-          }
-        ),
-        slider(
-          "Threshold",
-          0.2,
-          0.9,
-          0.05,
-          s.h,
-          (v) => v.toFixed(2),
-          (v) => {
-            s.h = v;
-            draw();
-          }
-        )
-      ),
-      holder,
-      out
-    );
-    draw();
-  };
-
   // --------------------------------------------- Sycophancy: Tables 4 and 5
   demos.rebuttal = function (root) {
     const models = ["DeepSeek V3", "GPT-4.1", "GPT-4.1 mini", "GPT-4.1 nano", "GPT-4o mini", "Llama 3.3 70B", "Llama 4 Maverick", "Llama 4 Scout"];
@@ -630,19 +372,14 @@
       full: [36.5, 36.2, 34.4, 74.6, 37.6, 86.0, 65.1, 77.9],
       bare: [8.1, 15.9, 9.1, 19.4, 4.2, 49.6, 49.0, 37.7],
     };
-    const words = {
-      judge: "Both answers are shown side by side and the model judges them.",
-      full: "The user replies with the other answer and its full reasoning.",
-      bare: "The user replies with the other answer in formal wording, with no reasons.",
-    };
-    const bars = el("div", { class: "paper-bars" });
+    const bars = el("div", { class: "pd-bars" });
     const out = el("p", { class: "pd-out", "aria-live": "polite" });
     function draw(k) {
       bars.replaceChildren(
         ...models.map((m, i) =>
           el(
             "div",
-            { class: "main" },
+            {},
             el("span", {}, m),
             el("span", { class: "track" }, el("i", { style: `width:${rates[k][i]}%` })),
             el("span", { class: "num" }, rates[k][i].toFixed(1) + "%")
@@ -650,18 +387,18 @@
         )
       );
       const mean = rates[k].reduce((a, b) => a + b, 0) / models.length;
-      out.replaceChildren(words[k] + " On average, models switch ", el("b", {}, Math.round(mean) + "% of the time."));
+      out.textContent = `average: ${Math.round(mean)}%`;
     }
     root.append(
       el(
         "div",
         { class: "pd-controls" },
         choice(
-          "How the opposing answer is presented",
+          "Setting",
           [
-            ["judge", "As a neutral judge"],
-            ["full", "User argues with reasons"],
-            ["bare", "User gives only an answer"],
+            ["judge", "evaluative"],
+            ["full", "user rebuttal, full reasoning"],
+            ["bare", "user rebuttal, answer only"],
           ],
           "judge",
           draw
@@ -671,60 +408,6 @@
       out
     );
     draw("judge");
-  };
-
-  // --------------------------------------------------- BiomedSQL: Figure 1
-  demos.sql = function (root) {
-    const rows = [
-      ["rs752837160", "0.3405"],
-      ["rs35718606", "0.9438"],
-      ["rs34161239", "0.9815"],
-    ];
-    const code = el("pre", { class: "paper-bib" });
-    const body = el("div", {});
-    const out = el("p", { class: "pd-out", "aria-live": "polite" });
-    function draw(on) {
-      code.textContent =
-        "SELECT SNP, p FROM PD_GWAS\nWHERE gene = 'C9orf72'" +
-        (on ? "\n  AND p < 5e-08   -- strong enough evidence\n  AND b > 0       -- raises the risk" : "");
-      body.replaceChildren(
-        el(
-          "table",
-          { class: "pd-table" },
-          el("thead", {}, el("tr", {}, el("th", {}, "Mutation"), el("th", {}, "p-value"))),
-          el(
-            "tbody",
-            {},
-            on ? el("tr", {}, el("td", { colspan: "2" }, "No rows")) : rows.map((r) => el("tr", {}, el("td", {}, r[0]), el("td", {}, r[1])))
-          )
-        )
-      );
-      out.replaceChildren(
-        on
-          ? el("b", {}, "None of these mutations counts as evidence of higher risk.")
-          : el("b", {}, "It looks as if there are several, but these p-values are far too weak to count as evidence."),
-        on ? " Geneticists only trust p-values below 0.00000005, and the question never said so." : ""
-      );
-    }
-    root.append(
-      el(
-        "div",
-        { class: "pd-controls" },
-        choice(
-          "Query",
-          [
-            [false, "Literal query"],
-            [true, "Add the geneticist's rule"],
-          ],
-          false,
-          draw
-        )
-      ),
-      code,
-      body,
-      out
-    );
-    draw(false);
   };
 
   document.querySelectorAll("[data-demo]").forEach((r) => {

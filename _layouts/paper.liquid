@@ -23,63 +23,31 @@ layout: default
   </header>
 
   <article>
-    <dl class="paper-gist">
-      <div>
-        <dt>Problem</dt>
-        <dd>{{ page.problem }}</dd>
-      </div>
-      <div>
-        <dt>Idea</dt>
-        <dd>{{ page.idea }}</dd>
-      </div>
-      <div>
-        <dt>Result</dt>
-        <dd>{{ page.result }}</dd>
-      </div>
-    </dl>
+    {{ content }}
+
+    {% if page.figure %}
+      <figure>
+        <img src="{{ page.figure | prepend: '/assets/img/papers/' | relative_url }}" alt="{{ page.figure_caption | escape }}" loading="lazy">
+        <figcaption>{{ page.figure_caption }}</figcaption>
+      </figure>
+    {% endif %}
 
     {% if page.demo %}
-      <section class="paper-demo" aria-labelledby="demo-title">
-        <h2 id="demo-title">{{ page.demo_title }}</h2>
-        <p>{{ page.demo_text }}</p>
-        <div data-demo="{{ page.demo }}">
-          <noscript><p>This demo needs JavaScript.</p></noscript>
-        </div>
-        <p class="paper-note">{{ page.demo_note }}</p>
-      </section>
+      <h2>{{ page.demo_title | default: 'Demo' }}</h2>
+      <p>{{ page.demo_text }}</p>
+      <div data-demo="{{ page.demo }}">
+        <noscript><p>The demo needs JavaScript.</p></noscript>
+      </div>
       <script defer src="{{ '/assets/js/papers.js' | relative_url | bust_file_cache }}"></script>
     {% endif %}
 
-    {% if page.bars %}
-      <section>
-        <h2>{{ page.bars_title }}</h2>
-        <div class="paper-bars" role="table" aria-label="{{ page.bars_title }}">
-          {% for b in page.bars %}
-            <div
-              role="row"
-              {% if b.main %}
-                class="main"
-              {% endif %}
-            >
-              <span role="rowheader">{{ b.label }}</span>
-              <span role="cell" class="track"><i style="width: {{ b.value }}%"></i></span>
-              <span role="cell" class="num">{{ b.value }}%</span>
-            </div>
-          {% endfor %}
-        </div>
-        <p class="paper-note">{{ page.bars_note }}</p>
-      </section>
-    {% endif %}
-
-    {{ content }}
-
     {% if page.abstract %}
       <h2>Abstract</h2>
-      <p class="paper-abstract">{{ page.abstract }}</p>
+      <p>{{ page.abstract }}</p>
     {% endif %}
 
     {% if page.bibtex %}
-      <h2>Cite</h2>
+      <h2>BibTeX</h2>
       <pre class="paper-bib"><code>{{ page.bibtex | strip | escape }}</code></pre>
     {% endif %}
   </article>

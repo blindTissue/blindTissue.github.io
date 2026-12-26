@@ -1,10 +1,7 @@
 ---
 layout: paper
 og_image: /assets/img/papers/biomedbench-suite.png
-order: 9
 title: "BiomedBench Suite: Benchmarks for Evaluating LLM Performance on Biomedical Reasoning Tasks"
-short_title: "BiomedBench Suite: one set of questions, two ways to fail"
-description: "Asks language models the same biomedical questions in words and as database queries, to find weaknesses that show up in both. ICML 2026 AI for Science Workshop."
 authors:
   [
     Mathew J. Koretsky,
@@ -18,16 +15,12 @@ authors:
     Daniel Khashabi,
     Faraz Faghri,
   ]
+description: "Evaluates LLMs on the same biomedical tasks as free-text QA and as text-to-SQL. ICML 2026 AI for Science Workshop."
+links:
+  - { label: "openreview", url: "https://openreview.net/forum?id=YnyrQE7O7C" }
 venue: "ICML 2026 AI for Science Workshop"
-venue_short: "ICML 2026 Workshop"
 conference: "ICML 2026 AI for Science Workshop"
 published: 2026
-problem: "A single test can hide what a model does not understand about biomedical research."
-idea: "Ask the same research questions in two ways: as written questions (CARDBiomedBench) and as database queries (BiomedSQL)."
-result: "The same weaknesses appear in both. The best model gave good written answers 51% of the time, and the best system wrote correct queries 62.6% of the time, against 90% for experts."
-card_line: "Asks the same biomedical questions in words and as database queries, and finds the same weaknesses in both."
-links:
-  - { label: "OpenReview", url: "https://openreview.net/forum?id=YnyrQE7O7C" }
 ---
 
-This work combines two papers: [CARDBiomedBench]({{ '/papers/cardbiomedbench/' | relative_url }}) and [BiomedSQL]({{ '/papers/biomedsql/' | relative_url }}), where you can try an example question.
+BiomedBench Suite combines [CARDBiomedBench]({{ '/papers/cardbiomedbench/' | relative_url }}) and [BiomedSQL]({{ '/papers/biomedsql/' | relative_url }}). LLMs are tested on biomedical research questions both as free-text QA and as text-to-SQL, and the results show similar weaknesses in the two. The best model answers 51% of the questions correctly in the QA setting. The best system reaches 62.6% execution accuracy in the SQL setting, where domain experts reach 90%.

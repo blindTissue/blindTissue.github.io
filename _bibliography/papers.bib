@@ -1,5 +1,6 @@
 
 @misc{kim2026afterglow,
+  summary     = {Query-aware eviction often keeps only the first tokens of the answer. We carry their score forward to the next tokens with a decay, so more of the span is kept. Currently first among query-aware single-pass methods on the NVIDIA kvpress leaderboard.},
   paper_page  = {/papers/afterglow/},
   abbr        = {Preprint},
   title       = {Afterglow: Forward Span Propagation for Query-Aware {KV} Cache Eviction},
@@ -11,6 +12,7 @@
 }
 
 @misc{verma2026vfold,
+  summary     = {We align the value caches of adjacent layers so that two layers can share one. This removes 25\% of the KV cache and keeps at least 98\% of full-cache performance on RULER and LongBench, without training.},
   paper_page    = {/papers/vfold/},
   abbr          = {Preprint},
   title         = {VFold: Symmetry-Aware Cross-Layer Value Cache Compression},
@@ -25,6 +27,7 @@
 }
 
 @misc{guan2026sparse,
+  summary     = {Sparse attention errors matter most at high-entropy steps, so we recompute the KV cache with full attention at those steps. On MATH-500 with Qwen3-8B, accuracy improves from 67.0\% to 83.9\% (dense: 86.3\%).},
   paper_page    = {/papers/sparse-repairer/},
   abbr          = {Preprint},
   title         = {Sparse Attention with Entropy-Triggered {KV} Refresh},
@@ -38,6 +41,7 @@
 }
 
 @inproceedings{kim2027recovering,
+  summary     = {Language models degrade when they are trained on their own output (model collapse). We train a collapsed model for one more generation and subtract that update as a task vector. This lowers perplexity by 38\% to 76\% from a single collapsed checkpoint, without external data.},
   paper_page  = {/recovering-collapsed-lms/},
   abbr        = {EACL},
   title       = {Recovering Collapsed Language Models in Weight Space Without External Data},
@@ -50,6 +54,7 @@
 }
 
 @article{kim2026what,
+  summary     = {We evict chosen tokens from the KV cache and test what the model can still recall. When the entity is mentioned again later, factual recall still falls from 82\% to 1\%, while sentiment recall falls from 87\% to 65\%.},
   paper_page  = {/papers/what-survives-eviction/},
   abbr        = {TMLR},
   title       = {What Survives Eviction? Information Recall Locality in Transformer {KV} Caches},
@@ -64,6 +69,7 @@
 }
 
 @inproceedings{koretsky2026biomedbench,
+  summary     = {We test LLMs on biomedical research questions as both free-text QA and text-to-SQL.},
   paper_page  = {/papers/biomedbench-suite/},
   abbr        = {ICML Workshop},
   title       = {BiomedBench Suite: Benchmarks for Evaluating {LLM} Performance on Biomedical Reasoning Tasks},
@@ -76,6 +82,7 @@
 }
 
 @article{bianchi2025cardbiomedbench,
+  summary     = {A biomedical QA benchmark that scores both correctness and abstention. The most accurate model was correct 51\% of the time.},
   paper_page  = {/papers/cardbiomedbench/},
   abbr        = {Lancet Digital Health},
   title       = {CARDBiomedBench: A Benchmark for Evaluating Large Language Model Performance in Biomedical Research},
@@ -91,6 +98,7 @@
 }
 
 @inproceedings{koretsky2026biomedsql,
+  summary     = {A text-to-SQL benchmark of 68,000 questions that need biomedical domain knowledge. The best system reaches 62.6\% execution accuracy, and domain experts reach 90\%.},
   paper_page  = {/papers/biomedsql/},
   abbr         = {COLM},
   title        = {Biomed{SQL}: Text-to-{SQL} for Scientific Reasoning on Biomedical Knowledge Bases},
@@ -105,6 +113,7 @@
 }
 
 @inproceedings{kim2025challenging,
+  summary     = {LLMs accept a counterargument more often when it comes as a user rebuttal with full reasoning (56\%) than when they judge both answers side by side (44\%).},
   paper_page  = {/papers/llm-sycophancy/},
   abbr         = {EMNLP},
   title        = {Challenging the Evaluator: LLM Sycophancy Under User Rebuttal},

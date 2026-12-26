@@ -9,7 +9,7 @@ last_name: Kim
 contact_note: >
   Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Sungwon Kim, research assistant at Johns Hopkins University. Research on making language models use memory well (KV cache eviction, compression and sparse attention), with a plain summary and live demo for each paper.
+  Sungwon Kim, research assistant at Johns Hopkins University. Research on KV cache efficiency for large language models.
 footer_text: >
 keywords: Sungwon Kim, large language models, KV cache, efficient inference, Johns Hopkins # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
@@ -307,6 +307,7 @@ filtered_bibtex_keywords:
     preview,
     selected,
     slides,
+    summary,
     supp,
     video,
     website,

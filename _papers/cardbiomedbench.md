@@ -1,10 +1,7 @@
 ---
 layout: paper
 og_image: /assets/img/papers/cardbiomedbench.png
-order: 8
 title: "CARDBiomedBench: A Benchmark for Evaluating Large Language Model Performance in Biomedical Research"
-short_title: "CARDBiomedBench: is a medical answer right, and is it safe?"
-description: "A question-and-answer benchmark that scores language models on correct biomedical answers and on knowing when not to answer. The Lancet Digital Health, 2026."
 authors:
   [
     Owen Bianchi,
@@ -32,16 +29,16 @@ authors:
     Daniel Khashabi,
     Faraz Faghri,
   ]
+description: "A biomedical QA benchmark on neurodegenerative diseases that scores both correctness and abstention. The Lancet Digital Health, 2026."
+links:
+  - { label: "Lancet Digital Health", url: "https://www.sciencedirect.com/science/article/pii/S2589750025001256" }
+  - { label: "dataset", url: "https://huggingface.co/datasets/NIH-CARD/CARDBiomedBench" }
 venue: "The Lancet Digital Health, January 2026"
-venue_short: "Lancet Digital Health 2026"
 journal: "The Lancet Digital Health"
 published: 2026/01
 doi: 10.1016/j.landig.2025.100943
-problem: "A confident wrong answer in medicine is worse than no answer. Most tests of language models only count right answers."
-idea: "Over 68,000 questions about brain diseases such as Alzheimer's and Parkinson's, scored twice: how often the answer is right, and how often the model holds back when it does not know."
-result: "No model did both well. The most accurate gave a good answer 51% of the time; the most careful held back 75% of the time it should have, but answered well only 24% of the time."
-card_line: "Scores medical answers on being right and on knowing when to hold back. No model did both well."
-links:
-  - { label: "The Lancet Digital Health", url: "https://www.sciencedirect.com/science/article/pii/S2589750025001256" }
-  - { label: "Dataset", url: "https://huggingface.co/datasets/NIH-CARD/CARDBiomedBench" }
 ---
+
+CARDBiomedBench has over 68,000 question and answer pairs on neurodegenerative diseases such as Alzheimer's and Parkinson's. We score both the quality of the answers and whether the model abstains when it does not know.
+
+The model with the best answers was correct 51% of the time, and the one with the best safety rate (75%) was correct only 24% of the time, so no model did well on both.

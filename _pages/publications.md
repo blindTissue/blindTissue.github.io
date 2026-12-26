@@ -2,8 +2,8 @@
 layout: page
 permalink: /publications/
 title: publications
-description:
-nav: false
+description: Papers by Sungwon Kim on KV cache efficiency, model collapse, sycophancy and biomedical benchmarks. Each title opens a plain summary, most with a live demo.
+nav: true
 nav_order: 2
 ---
 

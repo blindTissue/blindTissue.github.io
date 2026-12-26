@@ -9,7 +9,7 @@ last_name: Kim
 contact_note: >
   Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Sungwon's Personal website
+  Sungwon Kim, research assistant at Johns Hopkins University. Research on making language models use memory well (KV cache eviction, compression and sparse attention), with a plain summary and live demo for each paper.
 footer_text: >
 keywords: Sungwon Kim, large language models, KV cache, efficient inference, Johns Hopkins # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
@@ -62,7 +62,7 @@ max_width: 930px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: /assets/img/papers/home.png # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -147,6 +147,9 @@ collections:
     output: true
   projects:
     output: true
+  papers:
+    output: true
+    permalink: /papers/:path/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -298,6 +301,7 @@ filtered_bibtex_keywords:
     google_scholar_id,
     html,
     inspirehep_id,
+    paper_page,
     pdf,
     poster,
     preview,

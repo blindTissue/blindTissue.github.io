@@ -1,0 +1,6 @@
+<svg class="paper-fig" viewBox="0 0 320 130" role="img" aria-label="A model degrades step by step. Subtracting the next step of damage moves it back toward a healthier model.">
+  <path class="lm" d="M60 84 H168"/><path class="lb" d="M176 84 H284"/><path d="M284 78 l12 6 l-12 6z" class="b"/>
+  <path class="la" d="M164 74 C140 38 100 38 74 70"/><path d="M68 64 l2 15 l12 -8z" class="a"/>
+  <circle cx="60" cy="84" r="8" class="a"/><circle cx="170" cy="84" r="8" class="m"/><circle cx="170" cy="84" r="4" class="m"/>
+  <text x="28" y="112">recovered</text><text x="142" y="112">collapsed</text><text x="222" y="112">one step worse</text><text x="70" y="26">subtract that step</text>
+</svg>

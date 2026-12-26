@@ -1,0 +1,5 @@
+<svg class="paper-fig" viewBox="0 0 320 130" role="img" aria-label="Uncertainty over time. When it crosses a line the cache is refreshed.">
+  <path class="la" d="M14 92 L40 88 L58 94 L76 34 L88 90 L118 94 L144 86 L166 92 L182 24 L194 88 L226 92 L246 40 L258 92 L306 90"/>
+  <path class="lm" d="M14 58 H306"/><g class="b"><circle cx="76" cy="34" r="6"/><circle cx="182" cy="24" r="6"/><circle cx="246" cy="40" r="6"/></g>
+  <text x="14" y="118">uncertain step: refresh the cache with full attention</text>
+</svg>

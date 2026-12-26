@@ -1,0 +1,27 @@
+{% assign all_papers = site.papers | sort: 'order' %}
+<h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit">research</a></h2>
+<div class="paper-cards">
+  {% for p in all_papers %}
+    {% if p.featured %}
+      <a class="paper-card" href="{{ p.url | relative_url }}">
+        {% include papers/{{ p.figure }}.svg %}
+        <strong>{{ p.short_title }}</strong>
+        <span class="venue">{{ p.venue_short }}</span>
+        <span><b>Problem.</b> {{ p.card_problem }}</span>
+        <span><b>Idea.</b> {{ p.card_idea }}</span>
+        <span><b>Result.</b> {{ p.card_result }}</span>
+        <span class="go">Read and try it</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+<ul class="paper-list">
+  {% for p in all_papers %}
+    {% unless p.featured %}
+      <li>
+        <a href="{{ p.url | relative_url }}">{{ p.short_title }}</a> <span class="venue">{{ p.venue_short }}</span><br>
+        {{ p.card_line }}
+      </li>
+    {% endunless %}
+  {% endfor %}
+</ul>

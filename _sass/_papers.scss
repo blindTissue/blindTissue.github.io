@@ -1,0 +1,340 @@
+/*******************************************************************************
+ * Paper pages, their demos and the research cards on the home page
+ ******************************************************************************/
+
+:root {
+  --paper-second: #0b7a6f;
+  --paper-soft: rgba(127, 127, 127, 0.12);
+  --paper-muted: #6b6b6b;
+}
+html[data-theme="dark"] {
+  --paper-second: #3ccfbd;
+  --paper-soft: rgba(160, 160, 160, 0.16);
+  --paper-muted: #a8a8a8;
+}
+
+.paper-fig {
+  width: 100%;
+  height: auto;
+  display: block;
+  .a {
+    fill: var(--global-theme-color);
+  }
+  .b {
+    fill: var(--paper-second);
+  }
+  .m {
+    fill: var(--paper-muted);
+    opacity: 0.45;
+  }
+  .la,
+  .lb,
+  .lm {
+    fill: none;
+    stroke-width: 2.5;
+  }
+  .la {
+    stroke: var(--global-theme-color);
+  }
+  .lb {
+    stroke: var(--paper-second);
+  }
+  .lm {
+    stroke: var(--paper-muted);
+    stroke-dasharray: 5 4;
+    stroke-width: 1.5;
+  }
+  text {
+    fill: var(--global-text-color);
+    font-size: 12px;
+  }
+}
+
+.paper-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.paper-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  color: var(--global-text-color) !important;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-decoration: none !important;
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-theme-color);
+  }
+  strong {
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  b {
+    font-weight: 700;
+  }
+  .paper-fig {
+    height: 92px;
+  }
+  .go {
+    margin-top: auto;
+    padding-top: 0.3rem;
+    color: var(--global-theme-color);
+    font-weight: 500;
+  }
+}
+.paper-card .venue,
+.paper-list .venue {
+  color: var(--paper-muted);
+  font-size: 0.85rem;
+}
+.paper-list {
+  padding-left: 1.1rem;
+  li {
+    margin-bottom: 0.6rem;
+  }
+}
+
+.paper {
+  .paper-title {
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+  .post-header p {
+    margin-bottom: 0.3rem;
+  }
+  .paper-venue {
+    color: var(--paper-muted);
+  }
+  .paper-links a {
+    display: inline-block;
+    margin: 0.3rem 0.4rem 0 0;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 6px;
+  }
+  h2 {
+    margin-top: 2rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+}
+.paper-gist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  dt {
+    color: var(--global-theme-color);
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+}
+.paper-demo {
+  margin-top: 1.75rem;
+  padding: 1.1rem;
+  background: var(--paper-soft);
+  border-radius: 10px;
+  h2 {
+    margin-top: 0 !important;
+  }
+}
+.paper-note {
+  color: var(--paper-muted);
+  font-size: 0.88rem;
+  margin: 0.6rem 0 0;
+}
+.paper-bib {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.82rem;
+}
+.paper-bars {
+  > div {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 28%) 1fr 3.6rem;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.2rem 0;
+  }
+  .track {
+    height: 14px;
+    background: var(--paper-soft);
+    border-radius: 3px;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    background: var(--paper-muted);
+    border-radius: 3px;
+  }
+  .main .track i {
+    background: var(--global-theme-color);
+  }
+  .main {
+    font-weight: 700;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+
+.pd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  align-items: center;
+  margin: 0.6rem 0;
+  label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    min-height: 44px;
+  }
+  input[type="range"] {
+    width: 170px;
+    height: 32px;
+    accent-color: var(--global-theme-color);
+  }
+  select {
+    min-height: 40px;
+    padding: 0 0.5rem;
+    color: var(--global-text-color);
+    background: var(--global-bg-color);
+    border: 1px solid var(--paper-muted);
+    border-radius: 6px;
+  }
+}
+.pd-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  button {
+    min-height: 44px;
+    padding: 0 0.9rem;
+    color: var(--global-text-color);
+    background: var(--global-bg-color);
+    border: 1px solid var(--paper-muted);
+    border-radius: 6px;
+  }
+  button[aria-pressed="true"] {
+    color: #fff;
+    background: #7a1fa2;
+    border-color: #7a1fa2;
+    font-weight: 700;
+  }
+}
+.pd-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0.6rem 0;
+  span,
+  button {
+    position: relative;
+    padding: 0.2rem 0.45rem 0.5rem;
+    color: var(--global-text-color);
+    background: var(--global-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+    font-size: 0.92rem;
+  }
+  button {
+    min-height: 44px;
+    padding: 0.2rem 0.9rem;
+    border-color: var(--paper-muted);
+  }
+  i {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--global-theme-color);
+  }
+  .gone {
+    color: var(--paper-muted);
+    text-decoration: line-through;
+    border-style: dashed;
+    background: transparent;
+  }
+  .gone i {
+    opacity: 0.35;
+  }
+  .ans {
+    border: 2px solid var(--paper-second);
+  }
+}
+.pd-out {
+  margin: 0.5rem 0 0;
+  font-size: 1.08rem;
+  min-height: 3.2em;
+  b {
+    font-weight: 700;
+  }
+  code {
+    font-size: 1.05rem;
+  }
+}
+.pd-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  .la,
+  .lb,
+  .lm {
+    fill: none;
+    stroke-width: 2.2;
+  }
+  .la {
+    stroke: var(--global-theme-color);
+  }
+  .lb {
+    stroke: var(--paper-second);
+  }
+  .lm {
+    stroke: var(--paper-muted);
+    stroke-width: 1.2;
+    stroke-dasharray: 5 4;
+  }
+  .a {
+    fill: var(--global-theme-color);
+  }
+  .b {
+    fill: var(--paper-second);
+  }
+  .m {
+    fill: var(--paper-muted);
+  }
+  text {
+    fill: var(--global-text-color);
+    font-size: 13px;
+  }
+}
+.pd-table {
+  width: 100%;
+  margin: 0.6rem 0;
+  font-size: 0.92rem;
+  td,
+  th {
+    padding: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    text-align: left;
+  }
+}
+
+// Long BibTeX lines wrap instead of scrolling sideways
+.publications .bibtex pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

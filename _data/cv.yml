@@ -31,47 +31,47 @@
 - title: Publications
   type: time_table
   contents:
-    - title: '<a href="https://www.alphaxiv.org/abs/2610.afterglow-query-aware-kv-cache-eviction">Afterglow: Forward Span Propagation for Query-Aware KV Cache Eviction</a>'
+    - title: '<a href="/papers/afterglow/">Afterglow: Forward Span Propagation for Query-Aware KV Cache Eviction</a>'
       institution: Submitted to NAACL 2027
       year: 2026
       description:
         - Improves published query-aware KV cache eviction by propagating high attention score with decay to later tokens.
         - Currently scores first in kvpress leaderboard for query-aware single pass eviction method.
-    - title: '<a href="https://arxiv.org/html/2610.12338v1">VFold: Symmetry-Aware Cross-Layer Value Cache Compression</a>'
+    - title: '<a href="/papers/vfold/">VFold: Symmetry-Aware Cross-Layer Value Cache Compression</a>'
       institution: Submitted to ICLR 2027
       year: 2026
       description:
         - Inter-layer cache merging algorithm that exploits cross-layer redundancy.
-    - title: Sparse Attention with Entropy-Triggered KV Repair
+    - title: '<a href="/papers/sparse-repairer/">Sparse Attention with Entropy-Triggered KV Refresh</a>'
       institution: Submitted to ICLR 2027
       year: 2026
       description:
         - Entropy triggered sparse attention cache rebuild for accurate responses.
-    - title: "Recovering Collapsed Language Models in Weight Space Without External Data"
+    - title: '<a href="/recovering-collapsed-lms/">Recovering Collapsed Language Models in Weight Space Without External Data</a>'
       institution: Accepted to EACL 2027 Main
       year: 2026
       description:
         - Experimented multi-model feedback loop and confirmed that model collapse appears in this scenario.
         - Found that collapse is locally reversible via task vector negation.
-    - title: '<a href="https://openreview.net/forum?id=eAMLpW74rV">What Survives Eviction? Information Recall Locality in Transformer KV Caches</a>'
+    - title: '<a href="/papers/what-survives-eviction/">What Survives Eviction? Information Recall Locality in Transformer KV Caches</a>'
       institution: Accepted to TMLR, 2026
       year: 2026
       description:
-        - Explored cache locality in information retrieval.
-    - title: '<a href="https://openreview.net/forum?id=YnyrQE7O7C">BiomedBench Suite: Benchmarks for Evaluating LLM Performance on Biomedical Reasoning Tasks</a>'
+        - Showed that facts are lost once their cache entries are deleted, while sentiment partly survives in later mentions.
+    - title: '<a href="/papers/biomedbench-suite/">BiomedBench Suite: Benchmarks for Evaluating LLM Performance on Biomedical Reasoning Tasks</a>'
       institution: Accepted to ICML 2026 Workshop
       year: 2026
-    - title: '<a href="https://openreview.net/forum?id=SC7liryuqr">BiomedSQL: Text-to-SQL for Scientific Reasoning on Biomedical Knowledge Bases</a>'
+    - title: '<a href="/papers/biomedsql/">BiomedSQL: Text-to-SQL for Scientific Reasoning on Biomedical Knowledge Bases</a>'
       institution: Accepted to COLM 2026
       year: 2026
       description:
         - Dataset for evaluating scientific reasoning in text-to-SQL generation over a real-world biomedical knowledge base.
-    - title: '<a href="https://www.sciencedirect.com/science/article/pii/S2589750025001256">CARDBiomedBench: A Benchmark for Evaluating Large Language Model Performance in Biomedical Research</a>'
+    - title: '<a href="/papers/cardbiomedbench/">CARDBiomedBench: A Benchmark for Evaluating Large Language Model Performance in Biomedical Research</a>'
       institution: Lancet Digital Health, 2026
       year: 2026
       description:
         - Large Scale Question and Answer Benchmark for evaluating LLMs in biomedical science.
-    - title: '<a href="https://aclanthology.org/2025.findings-emnlp.1222/">Challenging the Evaluator: LLM Sycophancy Under User Rebuttal</a>'
+    - title: '<a href="/papers/llm-sycophancy/">Challenging the Evaluator: LLM Sycophancy Under User Rebuttal</a>'
       institution: Accepted to EMNLP 2025 Findings
       year: 2025
       description:

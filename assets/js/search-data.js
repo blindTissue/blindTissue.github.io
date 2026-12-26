@@ -16,6 +16,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
         },{id: "nav-cv",
           title: "CV",
           description: "",
@@ -253,7 +260,52 @@ ninja.data = [{
           section: "News",},{id: "news-recovering-collapsed-language-models-in-weight-space-without-external-data-has-been-accepted-to-eacl-2027-main",
           title: 'Recovering Collapsed Language Models in Weight Space Without External Data has been accepted...',
           description: "",
-          section: "News",},{id: "projects-is-procrustes-alignment-optimal",
+          section: "News",},{id: "papers-afterglow-propagating-importance-forward-to-retain-answer-spans-in-query-aware-kv-cache-eviction",
+          title: 'Afterglow: Propagating Importance Forward to Retain Answer Spans in Query-Aware KV Cache Eviction...',
+          description: "Afterglow carries query attention scores forward with decay so that KV cache eviction keeps more of the answer span.",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/afterglow/";
+            },},{id: "papers-biomedbench-suite-benchmarks-for-evaluating-llm-performance-on-biomedical-reasoning-tasks",
+          title: 'BiomedBench Suite: Benchmarks for Evaluating LLM Performance on Biomedical Reasoning Tasks',
+          description: "Evaluates LLMs on the same biomedical tasks as free-text QA and as text-to-SQL. ICML 2026 AI for Science Workshop.",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/biomedbench-suite/";
+            },},{id: "papers-biomedsql-text-to-sql-for-scientific-reasoning-on-biomedical-knowledge-bases",
+          title: 'BiomedSQL: Text-to-SQL for Scientific Reasoning on Biomedical Knowledge Bases',
+          description: "A text-to-SQL benchmark of 68,000 questions that require biomedical domain knowledge. COLM 2026.",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/biomedsql/";
+            },},{id: "papers-cardbiomedbench-a-benchmark-for-evaluating-large-language-model-performance-in-biomedical-research",
+          title: 'CARDBiomedBench: A Benchmark for Evaluating Large Language Model Performance in Biomedical Research',
+          description: "A biomedical QA benchmark on neurodegenerative diseases that scores both correctness and abstention. The Lancet Digital Health, 2026.",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/cardbiomedbench/";
+            },},{id: "papers-challenging-the-evaluator-llm-sycophancy-under-user-rebuttal",
+          title: 'Challenging the Evaluator: LLM Sycophancy Under User Rebuttal',
+          description: "LLMs accept a counterargument more often as a user rebuttal with full reasoning than when they judge both answers side by side. Findings of EMNLP 2025.",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/llm-sycophancy/";
+            },},{id: "papers-recovering-collapsed-language-models-in-weight-space-without-external-data",
+          title: 'Recovering Collapsed Language Models in Weight Space Without External Data',
+          description: "Negating one more collapse update as a task vector partly recovers a collapsed language model without external data. EACL 2027.",
+          section: "Papers",handler: () => {
+              window.location.href = "/recovering-collapsed-lms/";
+            },},{id: "papers-sparse-attention-with-entropy-triggered-kv-refresh",
+          title: 'Sparse Attention with Entropy-Triggered KV Refresh',
+          description: "SparseRepairer recomputes the KV cache with full attention when next-token entropy is high during sparse decoding.",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/sparse-repairer/";
+            },},{id: "papers-vfold-symmetry-aware-cross-layer-value-cache-compression",
+          title: 'VFold: Symmetry-Aware Cross-Layer Value Cache Compression',
+          description: "VFold aligns the value caches of adjacent layers and merges them, removing 25% of the KV cache without training.",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/vfold/";
+            },},{id: "papers-what-survives-eviction-information-recall-locality-in-transformer-kv-caches",
+          title: 'What Survives Eviction? Information Recall Locality in Transformer KV Caches',
+          description: "We evict chosen tokens from the KV cache and measure how much of their information the model can still recall. TMLR 2026.",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/what-survives-eviction/";
+            },},{id: "projects-is-procrustes-alignment-optimal",
           title: 'Is Procrustes Alignment Optimal?',
           description: "Is Procrustes Alignment Optimal?",
           section: "Projects",handler: () => {
